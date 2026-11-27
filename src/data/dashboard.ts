@@ -1,0 +1,386 @@
+import type {
+  ActivityLog,
+  AdminUser,
+  CafeTable,
+  Customer,
+  Enquiry,
+  LoyaltyReward,
+  NotificationItem,
+  Offer,
+  Payment,
+  Refund,
+  Review,
+} from "@/types";
+
+export const demoTables: CafeTable[] = [
+  { id: "t1", number: "T1", capacity: 2, status: "available", location: "Window" },
+  { id: "t2", number: "T2", capacity: 2, status: "reserved", location: "Window" },
+  { id: "t3", number: "T3", capacity: 4, status: "occupied", location: "Main Hall" },
+  { id: "t4", number: "T4", capacity: 4, status: "available", location: "Main Hall" },
+  { id: "t5", number: "T5", capacity: 4, status: "reserved", location: "Lounge" },
+  { id: "t6", number: "T6", capacity: 6, status: "available", location: "Lounge" },
+  { id: "t7", number: "T7", capacity: 6, status: "available", location: "Patio" },
+  { id: "t8", number: "T8", capacity: 8, status: "disabled", location: "Private Nook", notes: "Maintenance" },
+];
+
+export const demoCustomers: Customer[] = [
+  {
+    id: "c1",
+    name: "Aisha Khan",
+    mobile: "9876543210",
+    email: "aisha.demo@email.com",
+    loyaltyPoints: 420,
+    membership: "gold",
+    totalBookings: 8,
+    joinedAt: "2026-03-12",
+  },
+  {
+    id: "c2",
+    name: "Rohan Mehta",
+    mobile: "9123456780",
+    email: "rohan.demo@email.com",
+    loyaltyPoints: 180,
+    membership: "silver",
+    totalBookings: 3,
+    joinedAt: "2026-06-02",
+  },
+  {
+    id: "c3",
+    name: "Neha Patil",
+    mobile: "9988776655",
+    loyaltyPoints: 640,
+    membership: "platinum",
+    totalBookings: 12,
+    joinedAt: "2025-11-20",
+  },
+  {
+    id: "c4",
+    name: "Vikram Shah",
+    mobile: "9012345678",
+    email: "vikram.demo@email.com",
+    loyaltyPoints: 95,
+    membership: "silver",
+    totalBookings: 2,
+    joinedAt: "2026-09-15",
+  },
+  {
+    id: "c5",
+    name: "Meera Joshi",
+    mobile: "9765432109",
+    loyaltyPoints: 260,
+    membership: "gold",
+    totalBookings: 5,
+    joinedAt: "2026-04-08",
+  },
+  {
+    id: "c6",
+    name: "Arjun Desai",
+    mobile: "9654321098",
+    loyaltyPoints: 40,
+    membership: "silver",
+    totalBookings: 1,
+    joinedAt: "2026-11-01",
+  },
+];
+
+export const demoOffers: Offer[] = [
+  {
+    id: "o1",
+    title: "Morning Flat White Duo",
+    description: "Demo offer — enjoy a complimentary pastry with two flat whites before 11 AM.",
+    discountType: "percentage",
+    discountValue: 15,
+    startDate: "2026-11-01",
+    endDate: "2026-12-15",
+    isActive: true,
+    code: "MORNING15",
+    image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80",
+  },
+  {
+    id: "o2",
+    title: "Weekend Brunch Treat",
+    description: "Demo offer — fixed discount on selected brunch plates.",
+    discountType: "fixed",
+    discountValue: 100,
+    startDate: "2026-11-15",
+    endDate: "2026-12-31",
+    isActive: true,
+    code: "BRUNCH100",
+    image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800&q=80",
+  },
+  {
+    id: "o3",
+    title: "Dessert Hour",
+    description: "Demo offer — evening dessert pairing special (currently inactive).",
+    discountType: "percentage",
+    discountValue: 20,
+    startDate: "2026-10-01",
+    endDate: "2026-10-31",
+    isActive: false,
+    code: "SWEET20",
+  },
+];
+
+export const demoReviews: Review[] = [
+  {
+    id: "r1",
+    customerName: "Aisha Khan",
+    rating: 5,
+    comment: "Elegant space and an exceptional flat white. Demo review.",
+    date: "2026-11-12",
+    isPublished: true,
+  },
+  {
+    id: "r2",
+    customerName: "Rohan Mehta",
+    rating: 4,
+    comment: "Calm ambience and thoughtful service. Demo review.",
+    date: "2026-11-08",
+    isPublished: true,
+  },
+  {
+    id: "r3",
+    customerName: "Neha Patil",
+    rating: 5,
+    comment: "Perfect for a quiet celebration. Demo review.",
+    date: "2026-10-29",
+    isPublished: true,
+  },
+  {
+    id: "r4",
+    customerName: "Guest Reviewer",
+    rating: 3,
+    comment: "Awaiting moderation. Demo unpublished review.",
+    date: "2026-11-20",
+    isPublished: false,
+  },
+];
+
+export const demoEnquiries: Enquiry[] = [
+  {
+    id: "e1",
+    name: "Sana Kapoor",
+    email: "sana.demo@email.com",
+    mobile: "9898989898",
+    category: "birthday",
+    message: "Demo enquiry for a birthday celebration for 10 guests.",
+    createdAt: "2026-11-24T18:20:00",
+    status: "new",
+  },
+  {
+    id: "e2",
+    name: "Dev Malhotra",
+    email: "dev.demo@email.com",
+    mobile: "9789789789",
+    category: "collaboration",
+    message: "Demo enquiry regarding a potential content collaboration.",
+    createdAt: "2026-11-22T11:05:00",
+    status: "in_progress",
+  },
+  {
+    id: "e3",
+    name: "Priya Nair",
+    email: "priya.demo@email.com",
+    mobile: "9679679679",
+    category: "group_reservations",
+    message: "Demo enquiry for a group reservation next month.",
+    createdAt: "2026-11-18T09:40:00",
+    status: "resolved",
+  },
+];
+
+export const demoPayments: Payment[] = [
+  {
+    id: "p1",
+    bookingId: "bk2",
+    customerName: "Rohan Mehta",
+    amount: 0,
+    method: "Pay at Cafe (Demo)",
+    status: "pending",
+    date: "2026-11-24",
+  },
+  {
+    id: "p2",
+    bookingId: "bk4",
+    customerName: "Vikram Shah",
+    amount: 1200,
+    method: "UPI (Demo)",
+    status: "paid",
+    date: "2026-11-20",
+  },
+  {
+    id: "p3",
+    bookingId: "bk5",
+    customerName: "Meera Joshi",
+    amount: 800,
+    method: "Card (Demo)",
+    status: "refunded",
+    date: "2026-11-22",
+  },
+];
+
+export const demoRefunds: Refund[] = [
+  {
+    id: "rf1",
+    paymentId: "p3",
+    bookingId: "bk5",
+    customerName: "Meera Joshi",
+    amount: 800,
+    status: "processed",
+    reason: "No-show policy demo refund",
+    requestedAt: "2026-11-23",
+  },
+  {
+    id: "rf2",
+    paymentId: "p2",
+    bookingId: "bk4",
+    customerName: "Vikram Shah",
+    amount: 400,
+    status: "requested",
+    reason: "Partial cancellation demo request",
+    requestedAt: "2026-11-25",
+  },
+];
+
+export const demoStaff: AdminUser[] = [
+  { id: "a1", name: "Owner Demo", email: "owner.demo@cafepnq.com", role: "owner", isActive: true },
+  { id: "a2", name: "Staff Demo", email: "staff.demo@cafepnq.com", role: "staff", isActive: true },
+  { id: "a3", name: "Floor Lead Demo", email: "floor.demo@cafepnq.com", role: "staff", isActive: false },
+];
+
+export const demoActivity: ActivityLog[] = [
+  {
+    id: "al1",
+    user: "Owner Demo",
+    role: "owner",
+    action: "Updated website settings (demo)",
+    module: "Settings",
+    date: "2026-11-25",
+    time: "09:12",
+  },
+  {
+    id: "al2",
+    user: "Staff Demo",
+    role: "staff",
+    action: "Confirmed booking DEMO-PNQ-002",
+    module: "Bookings",
+    date: "2026-11-24",
+    time: "17:05",
+  },
+  {
+    id: "al3",
+    user: "Staff Demo",
+    role: "staff",
+    action: "Assigned table T3",
+    module: "Tables",
+    date: "2026-11-24",
+    time: "17:08",
+  },
+  {
+    id: "al4",
+    user: "Owner Demo",
+    role: "owner",
+    action: "Published offer MORNING15",
+    module: "Offers",
+    date: "2026-11-23",
+    time: "11:40",
+  },
+  {
+    id: "al5",
+    user: "system",
+    role: "system",
+    action: "New booking request received",
+    module: "Bookings",
+    date: "2026-11-25",
+    time: "10:15",
+  },
+];
+
+export const demoNotifications: NotificationItem[] = [
+  {
+    id: "n1",
+    type: "new_booking",
+    title: "New booking request",
+    message: "DEMO-PNQ-001 from Aisha Khan is awaiting approval.",
+    createdAt: "2026-11-25T10:15:00",
+    isRead: false,
+  },
+  {
+    id: "n2",
+    type: "cancellation_request",
+    title: "Cancellation requested",
+    message: "Neha Patil requested cancellation for DEMO-PNQ-003.",
+    createdAt: "2026-11-26T08:00:00",
+    isRead: false,
+  },
+  {
+    id: "n3",
+    type: "customer_enquiry",
+    title: "New enquiry",
+    message: "Birthday celebration enquiry from Sana Kapoor.",
+    createdAt: "2026-11-24T18:20:00",
+    isRead: true,
+  },
+  {
+    id: "n4",
+    type: "refund_update",
+    title: "Refund request",
+    message: "Partial refund requested for DEMO-PNQ-004.",
+    createdAt: "2026-11-25T12:00:00",
+    isRead: true,
+  },
+];
+
+export const loyaltyRewards: LoyaltyReward[] = [
+  {
+    id: "lr1",
+    title: "Complimentary Espresso",
+    pointsRequired: 100,
+    description: "Demo reward — redeem for a complimentary espresso.",
+  },
+  {
+    id: "lr2",
+    title: "Pastry Treat",
+    pointsRequired: 200,
+    description: "Demo reward — redeem for a selected pastry.",
+  },
+  {
+    id: "lr3",
+    title: "Dessert for Two",
+    pointsRequired: 400,
+    description: "Demo reward — complimentary dessert tasting for two.",
+  },
+];
+
+export const dashboardStats = {
+  totalBookings: 48,
+  pendingBookings: 6,
+  confirmedBookings: 22,
+  rejectedBookings: 3,
+  totalCustomers: 36,
+  noShows: 2,
+  popularSlots: [
+    { slot: "12:00 PM – 01:30 PM", count: 14 },
+    { slot: "06:00 PM – 07:30 PM", count: 12 },
+    { slot: "10:00 AM – 11:30 AM", count: 9 },
+  ],
+  bookingsByDate: [
+    { date: "Mon", count: 6 },
+    { date: "Tue", count: 8 },
+    { date: "Wed", count: 5 },
+    { date: "Thu", count: 9 },
+    { date: "Fri", count: 11 },
+    { date: "Sat", count: 14 },
+    { date: "Sun", count: 10 },
+  ],
+  statusBreakdown: [
+    { status: "Confirmed", count: 22 },
+    { status: "Pending", count: 6 },
+    { status: "Completed", count: 12 },
+    { status: "Cancelled", count: 4 },
+    { status: "No-Show", count: 2 },
+    { status: "Rejected", count: 3 },
+  ],
+};
+
+export const demoCustomerAccount = demoCustomers[0];

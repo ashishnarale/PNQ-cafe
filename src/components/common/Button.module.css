@@ -1,0 +1,83 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    opacity var(--transition);
+  white-space: nowrap;
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.sm {
+  padding: 0.55rem 1rem;
+  font-size: 0.85rem;
+}
+
+.md {
+  padding: 0.85rem 1.45rem;
+  font-size: 0.95rem;
+}
+
+.lg {
+  padding: 1rem 1.8rem;
+  font-size: 1rem;
+}
+
+.primary {
+  background: var(--color-espresso);
+  color: var(--color-cream);
+  box-shadow: 0 10px 24px rgba(36, 23, 17, 0.18);
+}
+
+.primary:hover {
+  background: var(--color-coffee);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--color-espresso);
+  border: 1px solid rgba(36, 23, 17, 0.28);
+}
+
+.secondary:hover {
+  border-color: var(--color-espresso);
+  background: rgba(36, 23, 17, 0.04);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-espresso);
+  border: 1px solid transparent;
+}
+
+.ghost:hover {
+  background: rgba(36, 23, 17, 0.05);
+}
+
+.danger {
+  background: var(--color-danger);
+  color: white;
+}
+
+.gold {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+  box-shadow: 0 10px 24px rgba(198, 163, 106, 0.28);
+}
+
+.gold:hover {
+  filter: brightness(1.05);
+}

@@ -1,0 +1,183 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.filters button {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.active {
+  background: var(--color-espresso) !important;
+  color: var(--color-cream) !important;
+  border-color: var(--color-espresso) !important;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.item {
+  position: relative;
+  height: 260px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: block;
+  width: 100%;
+}
+
+.cover {
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.item:hover .cover {
+  transform: scale(1.05);
+}
+
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1rem;
+  background: linear-gradient(transparent, rgba(36, 23, 17, 0.75));
+  color: var(--color-cream);
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.videoSection {
+  margin-top: var(--space-8);
+}
+
+.videoSection h2 {
+  font-size: 2rem;
+  margin-bottom: 1.4rem;
+}
+
+.videoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.videoCard {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding-bottom: 1rem;
+}
+
+.videoThumb {
+  position: relative;
+  height: 240px;
+  margin-bottom: 0.9rem;
+}
+
+.play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(36, 23, 17, 0.72);
+  color: var(--color-gold);
+  display: grid;
+  place-items: center;
+}
+
+.videoCard h3 {
+  padding: 0 1rem;
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.videoCard :global(.badge) {
+  margin-left: 1rem;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(20, 12, 8, 0.9);
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.lightboxMedia {
+  position: relative;
+  width: min(92vw, 1000px);
+  height: min(72vh, 640px);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.close,
+.navBtn {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(247, 241, 232, 0.12);
+  color: var(--color-cream);
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.close {
+  top: 1.2rem;
+  right: 1.2rem;
+}
+
+.navBtn {
+  left: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.next {
+  left: auto;
+  right: 1.2rem;
+}
+
+.lightboxCaption {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(247, 241, 232, 0.8);
+  font-size: 0.9rem;
+  text-align: center;
+  width: min(90vw, 640px);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid,
+  .videoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .item {
+    height: 220px;
+  }
+}

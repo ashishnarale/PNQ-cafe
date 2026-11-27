@@ -1,0 +1,284 @@
+.introGrid,
+.experienceGrid,
+.locationCard {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.introMedia,
+.experienceMedia,
+.menuImage,
+.offerImage,
+.galleryItem,
+.blogImage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.introMedia,
+.experienceMedia {
+  min-height: 420px;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.menuGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.menuCard,
+.offerCard,
+.blogCard,
+.whyCard,
+.testimonialCard {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.menuCard:hover,
+.offerCard:hover,
+.blogCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.menuImage {
+  height: 190px;
+}
+
+.menuBody,
+.offerBody,
+.blogBody {
+  padding: 1.15rem 1.2rem 1.35rem;
+}
+
+.menuBody h3,
+.offerBody h3,
+.blogBody h3,
+.whyCard h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.45rem;
+}
+
+.menuBody p,
+.offerBody p,
+.blogBody p,
+.whyCard p,
+.testimonialCard p {
+  font-size: 0.92rem;
+  margin-bottom: 0.85rem;
+}
+
+.centerCta {
+  margin-top: var(--space-6);
+  display: flex;
+  justify-content: center;
+}
+
+.why {
+  background: linear-gradient(180deg, rgba(233, 221, 204, 0.45), transparent);
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.whyCard {
+  padding: 1.4rem;
+}
+
+.whyCard svg {
+  color: var(--color-gold);
+  margin-bottom: 0.9rem;
+}
+
+.experience {
+  padding-top: 0;
+}
+
+.offerGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.offerImage {
+  height: 220px;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.galleryItem {
+  height: 240px;
+}
+
+.testimonials {
+  background: var(--color-espresso);
+}
+
+.testimonials :global(.section-header) h2,
+.testimonialCard strong {
+  color: var(--color-cream);
+}
+
+.testimonials :global(.section-header) p,
+.testimonialCard p {
+  color: rgba(247, 241, 232, 0.72);
+}
+
+.testimonialGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.testimonialCard {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(247, 241, 232, 0.12);
+  padding: 1.5rem;
+}
+
+.stars {
+  color: var(--color-gold);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.8rem;
+}
+
+.bookingCta {
+  padding-top: 0;
+}
+
+.bookingInner {
+  border-radius: var(--radius-xl);
+  padding: clamp(2.5rem, 6vw, 4rem);
+  background:
+    linear-gradient(135deg, rgba(36, 23, 17, 0.88), rgba(56, 37, 28, 0.78)),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&q=80") center/cover;
+  color: var(--color-cream);
+  text-align: center;
+}
+
+.bookingInner h2 {
+  color: var(--color-cream);
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 0.8rem;
+}
+
+.bookingInner p {
+  color: rgba(247, 241, 232, 0.8);
+  max-width: 480px;
+  margin: 0 auto 1.6rem;
+}
+
+.blogGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.blogImage {
+  height: 200px;
+}
+
+.meta {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.locationCard {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.contactList {
+  display: grid;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.contactList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--color-muted);
+}
+
+.contactList svg {
+  color: var(--color-gold);
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.mapPlaceholder {
+  min-height: 280px;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(135deg, rgba(198, 163, 106, 0.18), rgba(56, 37, 28, 0.12)),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(36, 23, 17, 0.03),
+      rgba(36, 23, 17, 0.03) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 1000px) {
+  .menuGrid,
+  .whyGrid,
+  .testimonialGrid,
+  .blogGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .introGrid,
+  .experienceGrid,
+  .locationCard,
+  .offerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .introMedia,
+  .experienceMedia {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 560px) {
+  .menuGrid,
+  .whyGrid,
+  .testimonialGrid,
+  .blogGrid,
+  .galleryGrid {
+    grid-template-columns: 1fr;
+  }
+}

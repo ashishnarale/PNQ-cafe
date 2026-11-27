@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cafe PNQ — Premium Luxury Cafe Website
 
-## Getting Started
+Frontend-only Next.js website for **Cafe PNQ**: public marketing pages, table booking UI, customer account UI, and a full admin dashboard with owner/staff demo role switching.
 
-First, run the development server:
+> This phase is **frontend only**. No backend, database, authentication, WhatsApp, email, or payment gateway is connected. Demo interactions use local React state / localStorage preferences only.
+
+## Tech stack
+
+- Next.js (App Router)
+- React + TypeScript
+- CSS Modules + global design tokens
+- Framer Motion
+- Lucide React
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start development server |
+| `npm run build` | Production build |
+| `npm run start` | Start production server |
+| `npm run lint` | ESLint |
 
-## Learn More
+## Main routes
 
-To learn more about Next.js, take a look at the following resources:
+### Public
+- `/` Home
+- `/about` About
+- `/menu` Menu (filter, search, sort, multi-currency display)
+- `/gallery` Gallery + lightbox
+- `/booking` Online table booking (demo confirmation)
+- `/contact` Contact + enquiry form
+- `/blog` Blog listing
+- `/blog/[slug]` Blog detail
+- `/offers` Offers & loyalty UI
+- `/account` Customer account (demo data)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Admin
+- `/admin` Dashboard overview
+- `/admin/bookings` Booking management
+- `/admin/tables` Table management
+- `/admin/timeslots` Time slot management
+- `/admin/customers` Customers
+- `/admin/menu` Menu management
+- `/admin/gallery` Gallery management
+- `/admin/offers` Offers
+- `/admin/blog` Blog management
+- `/admin/reviews` Reviews
+- `/admin/enquiries` Enquiries
+- `/admin/loyalty` Loyalty
+- `/admin/payments` Payments
+- `/admin/refunds` Refunds
+- `/admin/analytics` Analytics
+- `/admin/staff` Staff (owner only)
+- `/admin/activity` Activity logs
+- `/admin/notifications` Notifications
+- `/admin/settings` Settings (owner only)
+- `/admin/profile` Profile & security
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Use the **Demo role** switcher in the admin sidebar to toggle Owner / Staff navigation. This is frontend-only and not secure.
 
-## Deploy on Vercel
+## Languages & currency
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Languages: English, Hindi, Marathi (navbar selector)
+- Currencies: INR (source), USD, EUR, GBP (approximate demo conversion rates in `src/config/currencies.ts`)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Vercel deployment
+
+1. Push this project to a Git repository.
+2. Import the repo in [Vercel](https://vercel.com).
+3. Framework preset: **Next.js** (auto-detected).
+4. Build command: `npm run build`
+5. Output: default Next.js output (no special config required).
+6. Deploy.
+
+Optional: set `siteConfig.url` in `src/config/site.ts` to your production domain for accurate sitemap/OG URLs.
+
+## Project structure
+
+```text
+src/
+  app/           # App Router pages
+  components/    # UI components (common, layout, home, menu, gallery, booking, dashboard)
+  config/        # Site + currency config
+  context/       # Locale, currency, role providers
+  data/          # Demo data
+  hooks/
+  i18n/          # en / hi / mr dictionaries
+  lib/
+  styles/        # Design tokens
+  types/
+```
+
+## Notes
+
+- Contact details and business history use editable placeholders.
+- Booking submissions generate a clearly labelled **DEMO** reference with status **Pending Admin Approval**.
+- Images are loaded from Unsplash for prototype visuals.

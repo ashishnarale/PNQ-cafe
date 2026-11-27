@@ -1,0 +1,104 @@
+.hero {
+  position: relative;
+  min-height: 52vh;
+  display: flex;
+  align-items: flex-end;
+  color: var(--color-cream);
+}
+
+.heroImage,
+.cover {
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(36, 23, 17, 0.2), rgba(36, 23, 17, 0.82));
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 3rem;
+  padding-top: 8rem;
+}
+
+.heroContent h1 {
+  color: var(--color-cream);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  max-width: 16ch;
+  margin: 0.5rem 0 0.8rem;
+}
+
+.heroContent p {
+  color: rgba(247, 241, 232, 0.75);
+}
+
+.content {
+  max-width: 720px;
+}
+
+.content h2 {
+  margin: 1.6rem 0 0.8rem;
+  font-size: 1.8rem;
+}
+
+.content h3 {
+  margin: 1.2rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.content p,
+.content li {
+  margin-bottom: 0.9rem;
+  color: var(--color-muted);
+  font-size: 1.05rem;
+}
+
+.content li {
+  list-style: disc;
+  margin-left: 1.2rem;
+}
+
+.relatedTitle {
+  font-size: 1.8rem;
+  margin-bottom: 1.4rem;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.relatedCard {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding-bottom: 1rem;
+}
+
+.relatedImage {
+  position: relative;
+  height: 170px;
+  margin-bottom: 0.9rem;
+}
+
+.relatedCard h3 {
+  font-size: 1.1rem;
+  padding: 0 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.relatedCard p {
+  padding: 0 1rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 860px) {
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+}

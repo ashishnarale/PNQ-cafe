@@ -1,0 +1,97 @@
+.controls {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.controls input {
+  width: min(100%, 420px);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.8rem 1.1rem;
+  background: var(--color-white);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filters button {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.active {
+  background: var(--color-espresso) !important;
+  color: var(--color-cream) !important;
+  border-color: var(--color-espresso) !important;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.image {
+  position: relative;
+  height: 210px;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.body {
+  padding: 1.2rem 1.25rem 1.4rem;
+}
+
+.body h2 {
+  font-size: 1.35rem;
+  margin: 0.4rem 0 0.6rem;
+}
+
+.body p {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

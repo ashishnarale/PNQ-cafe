@@ -1,0 +1,134 @@
+.offerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-bottom: var(--space-8);
+}
+
+.offerCard,
+.loyalty,
+.rewardCard,
+.pointsCard {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.offerCard {
+  overflow: hidden;
+}
+
+.image {
+  position: relative;
+  height: 190px;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.body {
+  padding: 1.2rem;
+}
+
+.tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.7rem;
+}
+
+.body h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.meta {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.loyalty {
+  padding: clamp(1.3rem, 3vw, 2rem);
+}
+
+.loyalty h2 {
+  margin-bottom: 1.3rem;
+}
+
+.loyaltyGrid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: var(--space-5);
+}
+
+.pointsCard {
+  padding: 1.4rem;
+  text-align: center;
+}
+
+.pointsCard strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--color-espresso);
+  margin: 0.4rem 0;
+}
+
+.progressTrack {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-beige);
+  overflow: hidden;
+  margin: 1rem 0 0.5rem;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-gold), #a8844a);
+}
+
+.rewards {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.rewardCard {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.1rem;
+}
+
+.rewardCard h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+}
+
+.rewardCard p {
+  font-size: 0.9rem;
+  margin-bottom: 0.55rem;
+}
+
+.message {
+  margin-top: 1rem;
+  color: var(--color-warning);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 960px) {
+  .offerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .loyaltyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .rewardCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,19 @@
+.wrap {
+  max-width: 560px;
+}
+
+.card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-7);
+  text-align: center;
+  justify-items: center;
+}
+
+.card h2 {
+  font-size: 1.5rem;
+}
+
+.card p {
+  max-width: 420px;
+}

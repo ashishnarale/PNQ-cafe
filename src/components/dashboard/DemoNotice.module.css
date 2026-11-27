@@ -1,0 +1,10 @@
+.banner {
+  margin: 0 0 var(--space-5);
+  padding: 0.55rem 1rem;
+  font-size: 0.82rem;
+  text-align: center;
+  color: var(--color-coffee);
+  background: rgba(198, 163, 106, 0.14);
+  border: 1px solid rgba(198, 163, 106, 0.35);
+  border-radius: var(--radius-md);
+}
